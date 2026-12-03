@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Ristović · Design Lead</title>
+<meta name="description" content="Design Lead at IBM. Design strategy, AI strategy and design-led sales. Portfolio in progress, case studies available on request.">
+<meta property="og:title" content="Ana Ristović · Design Lead">
+<meta property="og:description" content="Design strategy, AI strategy and design-led sales. Portfolio in progress, case studies available on request.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Caveat:wght@500;600&display=swap">
+<style>
+:root{
+  --color-bg:#FFFFFF; --color-ink:#111111; --color-ink-muted:#555555; --color-border:#E5E5E5;
+  --color-ultramarine:#3D3BFF; --color-ultramarine-deep:#2B29E0; --color-highlighter:#F2FFB3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg);color:var(--color-ink)}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--color-ultramarine);text-underline-offset:3px}
+a:hover{color:var(--color-ultramarine-deep)}
+:focus-visible{outline:2px solid var(--color-ultramarine);outline-offset:4px;border-radius:4px}
+.wrap{width:100%;max-width:1760px;margin:0 auto;padding:0 clamp(20px,3vw,48px)}
+header{padding-top:22px}
+
+/* Photo card: tilts on hover and reveals the highlighter card */
+.avatar{position:relative;display:block;width:85px;height:130px;border-radius:14px}
+.avatar-photo{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#EEE;box-shadow:0 6.7px 13.3px rgba(0,0,0,.106);transform-origin:50% 90%;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.avatar-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-card{position:absolute;top:11px;left:9px;right:2px;bottom:3px;border-radius:12px;background:var(--color-highlighter);color:var(--color-ultramarine-deep);font-size:6px;font-weight:600;line-height:1.35;padding:10px 7px 8px 12px;overflow:hidden;transform-origin:20% 90%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.avatar:hover .avatar-photo,.avatar:focus-visible .avatar-photo{transform:translate(-6px,4px) rotate(-8deg);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.avatar:hover .avatar-card,.avatar:focus-visible .avatar-card{transform:translate(18px,-3px) rotate(6deg)}
+
+main{flex:1;display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center;padding-top:56px;padding-bottom:72px}
+.copy{display:flex;flex-direction:column;gap:22px;max-width:760px}
+.name{font-size:16px;font-weight:500;margin:0}
+h1{margin:0;font-size:clamp(40px,5.2vw,68px);line-height:1.08;font-weight:300;letter-spacing:-.035em}
+.copy p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:60ch}
+.copy p.status{color:var(--color-ink-muted)}
+.linkbtn{font:inherit;color:var(--color-ultramarine);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--color-ultramarine-deep)}
+
+/* Sticky notes */
+.notes{position:relative;width:420px;height:340px;justify-self:end}
+.notes-inner{position:absolute;left:0;top:0;width:420px;height:340px}
+.note{position:absolute;width:168px;height:144px;padding:16px;font-family:'Caveat',cursive;font-size:31px;line-height:1.05;box-shadow:0 1px 2px rgba(17,17,17,.06),0 8px 18px rgba(17,17,17,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.note.yellow{left:10px;top:10px;background:var(--color-highlighter);transform:rotate(-5deg)}
+.note.blue{left:200px;top:90px;background:var(--color-ultramarine);color:#FFFFFF;transform:rotate(4deg)}
+.note.white{left:40px;top:180px;background:#FFFFFF;border:1px solid var(--color-border);transform:rotate(3deg)}
+.notes:hover .note.yellow{transform:rotate(-2deg) translate(-4px,-6px)}
+.notes:hover .note.blue{transform:rotate(1deg) translate(6px,-4px)}
+.notes:hover .note.white{transform:rotate(0deg) translate(-2px,6px)}
+
+footer{padding:0 0 28px;font-size:14px;color:var(--color-ink-muted)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--color-ink);color:#FFFFFF;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .25s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr;gap:24px;padding-top:40px;padding-bottom:56px}
+  .notes{justify-self:start;width:345px;height:280px}
+  .notes-inner{transform:scale(.82);transform-origin:0 0}
+}
+@media (max-width:640px){
+  .avatar{width:64px;height:98px}.avatar-card{font-size:5px}
+  .notes{width:294px;height:240px}
+  .notes-inner{transform:scale(.7)}
+}
+@media (prefers-reduced-motion:reduce){.avatar-photo,.avatar-card,.note,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="avatar" href="https://www.linkedin.com/in/anaristovic/" aria-label="Ana Ristović on LinkedIn">
+    <span class="avatar-card" aria-hidden="true">Translator turned designer. I lead design and AI strategy at IBM, turning big asks into pilots people can see and touch. Say hello on LinkedIn</span>
+    <span class="avatar-photo"><img src="images/avatar.webp" width="85" height="130" alt=""></span>
+  </a>
+</div></header>
+
+<main><div class="wrap grid">
+  <div class="copy">
+    <p class="name">Ana Ristović</p>
+    <h1>Design Lead at IBM. Design strategy, AI strategy and design-led sales.</h1>
+    <p>Translator turned designer. Since 2019 I've helped state and local government and health insurance teams turn big, messy asks into pilots people can see and touch.</p>
+    <p class="status">My portfolio is getting a refresh. Case studies are available on request, so <a href="https://www.linkedin.com/in/anaristovic/">connect with me on LinkedIn</a> or <button type="button" class="linkbtn" data-copy-email>copy my email</button>.</p>
+  </div>
+  <div class="notes" aria-hidden="true"><div class="notes-inner">
+    <div class="note yellow">Portfolio in progress</div>
+    <div class="note blue">Case studies on request</div>
+    <div class="note white">Back soon</div>
+  </div></div>
+</div></main>
+
+<footer><div class="wrap">Chicago area · Designing since 2019</div></footer>
+
+<script>
+(function(){
+  var EMAIL = 'aristovic5@gmail.com';
+  var toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role','status'); toast.setAttribute('aria-live','polite');
+  document.body.appendChild(toast);
+  function show(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(show.t); show.t = setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
+  document.querySelectorAll('[data-copy-email]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(EMAIL).then(function(){ show('Email copied: ' + EMAIL); }, function(){ window.location.href = 'mailto:' + EMAIL; });
+      } else { window.location.href = 'mailto:' + EMAIL; }
+    });
+  });
+})();
+</script>
+</body>
+</html>
